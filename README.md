@@ -75,6 +75,9 @@ on:
 
 The `workflows` entry must match the first workflow's `name`.
 
+GitHub [blocks `pull_request_target` by default in public repositories](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target#default-policy-for-pull_request_target).
+To run the second workflow in one, add an [Actions policy](https://docs.github.com/en/actions/how-tos/administer/control-workflow-execution) that allows the `pull_request_target` and `workflow_run` events for its workflow file.
+
 The second workflow runs with write permissions, so consider pinning the action to a full commit SHA rather than a tag.
 This action only supports github.com, not GitHub Enterprise Server.
 
